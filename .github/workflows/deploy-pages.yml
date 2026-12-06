@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages
   cancel-in-progress: true
 
 jobs:
@@ -19,37 +19,44 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Unpack Ouchi Quest website
+      - name: Migrate ZIP contents into editable source on first run
         shell: bash
         run: |
           set -euo pipefail
-          archive="$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)"
-          if [[ -z "$archive" ]]; then
-            echo "::error::Upload the Ouchi Quest website ZIP into the repository root first."
-            exit 1
+          if [[ ! -f site/index.html ]]; then
+            archive="$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)"
+            if [[ -z "$archive" ]]; then
+              echo "::error::Missing site/index.html and no source ZIP found"
+              exit 1
+            fi
+            mkdir -p site
+            unzip -q "$archive" -d site
+            test -f site/index.html
+            test -f site/assets/adventure-map.webp
+            test "$(find site/assets/companions -name '*.webp' | wc -l)" -ge 20
+            touch site/.nojekyll
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site
+            if ! git diff --cached --quiet; then
+              git commit -m "Extract Ouchi Quest ZIP into editable site source"
+              git push origin HEAD:main
+            fi
           fi
-          mkdir -p _site
-          unzip -q "$archive" -d _site
-          test -f _site/index.html || { echo "::error::Missing index.html in ZIP root"; exit 1; }
-          test -f _site/assets/adventure-map.webp || { echo "::error::Missing map illustration"; exit 1; }
-          test "$(find _site/assets/companions -name '*.webp' | wc -l)" -ge 20 || { echo "::error::Companion images incomplete"; exit 1; }
-          touch _site/.nojekyll
-          echo "Verified static website assets"
+          test -f site/index.html || exit 1
+          echo "Editable source verified: $(find site -type f | wc -l) files"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: site
 
       - name: Deploy Pages
         id: deployment
