@@ -1,0 +1,56 @@
+name: Deploy Ouchi Quest to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack Ouchi Quest website
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$(find . -maxdepth 1 -type f -name '*.zip' -print -quit)"
+          if [[ -z "$archive" ]]; then
+            echo "::error::Upload the Ouchi Quest website ZIP into the repository root first."
+            exit 1
+          fi
+          mkdir -p _site
+          unzip -q "$archive" -d _site
+          test -f _site/index.html || { echo "::error::Missing index.html in ZIP root"; exit 1; }
+          test -f _site/assets/adventure-map.webp || { echo "::error::Missing map illustration"; exit 1; }
+          test "$(find _site/assets/companions -name '*.webp' | wc -l)" -ge 20 || { echo "::error::Companion images incomplete"; exit 1; }
+          touch _site/.nojekyll
+          echo "Verified static website assets"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
