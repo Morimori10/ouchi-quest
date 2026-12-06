@@ -1,0 +1,5 @@
+# Never commit private player backups
+*backup*.json
+*バックアップ*.json
+.DS_Store
+node_modules/

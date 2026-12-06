@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#193c49" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="おうちクエスト" />
+<meta name="description" content="毎日のやることが、きょうの冒険になる！ クエストをクリアして、なかまを育てよう。" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+<title>おうちクエスト｜Ver.0.6 毎日のがんばり・ガチャ</title>
+<style>
+:root{--ink:#24414a;--deep:#143744;--sea:#256c75;--olive:#4f876a;--gold:#e8b858;--paper:#fff9e9;--line:#dbcda9;--rust:#b96c46;--shadow:0 8px 24px #18384324}*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink);background:#e7eee9}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,[role="button"]:focus-visible{outline:3px solid #e2aa39;outline-offset:2px}.app{max-width:470px;margin:0 auto;min-height:100dvh;background:linear-gradient(180deg,#e8f0ed 0,#f5f3e9 55%,#f0eddf 100%);position:relative;padding-bottom:91px;box-shadow:0 0 48px #152a3320}.header{background:linear-gradient(135deg,#1a4856,#346b6b);color:#f7f4e9;padding:12px 17px 14px;border-radius:0 0 23px 23px;box-shadow:0 5px 18px #153b4d30;position:relative;z-index:2}.header-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:20px;font-weight:900;letter-spacing:.02em;white-space:nowrap}.brand small{display:block;font-size:10px;letter-spacing:.1em;color:#bedbd5;font-weight:600}.profile-button{display:flex;align-items:center;gap:6px;color:#fff;padding:8px 10px;background:#ffffff1d;border:1px solid #ffffff38;border-radius:14px;font-size:12px;font-weight:700}.profile-button span{font-size:17px}.top-sub{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#dfecdf;font-size:12px}.xp-chip{padding:6px 10px;background:#f9e8ac;color:#6d4a17;border-radius:20px;font-weight:900;font-size:12px}.body{padding:14px 13px 20px}.hero{position:relative;border-radius:22px;overflow:hidden;min-height:248px;background:linear-gradient(#9ed1d0 0%,#bedfd1 55%,#75aa88 100%);box-shadow:var(--shadow);border:2px solid #faf6da}.hero svg.landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hero-title{position:absolute;top:13px;left:16px;z-index:1;background:#fffbefec;border:1px solid #d8c69b;border-radius:13px;padding:9px 11px;box-shadow:0 3px 9px #1a4a4730}.hero-title strong{display:block;font-size:15px}.hero-title small{font-size:10px;color:#687b74}.hero-pet{position:absolute;right:4px;bottom:27px;width:53%;filter:drop-shadow(0 8px 7px #164e3844)}.talk{position:absolute;left:15px;bottom:62px;background:#fffef4;border:2px solid #b1c6b5;border-radius:15px;padding:9px 11px;max-width:51%;font-size:12px;font-weight:800;line-height:1.55;z-index:1}.talk:after{content:"";position:absolute;right:-9px;bottom:15px;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:9px solid #fffef4}.hero-bottom{position:absolute;bottom:0;left:0;right:0;background:#173b49dc;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 13px;font-weight:700;font-size:13px}.bar{height:9px;background:#1238462b;border-radius:100px;overflow:hidden}.bar>span{height:100%;display:block;background:linear-gradient(90deg,#f5be52,#f3dc89);border-radius:100px;transition:width .35s}.progress{margin:13px 1px 14px;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:12px}.section-label{display:flex;justify-content:space-between;align-items:center;margin:14px 1px 10px;gap:5px}.section-label h2{font-size:17px;margin:0;letter-spacing:.02em}.muted{color:#70817f;font-size:11px}.mini-btn{border:1px solid #c6b58a;background:#fff8e5;color:#5d5342;border-radius:12px;padding:7px 9px;font-size:11px;font-weight:700}.map{height:640px;overflow:hidden;position:relative;border:3px solid #c7a875;border-radius:21px;background:linear-gradient(#8cbfd6,#a6d5c8 37%,#7eb78d);box-shadow:inset 0 0 0 3px #f9e9c2,0 9px 24px #25493826}.map>svg{position:absolute;inset:0;width:100%;height:100%}.maptag{position:absolute;z-index:2;padding:5px 11px;background:#fff9e9e8;border:1px solid #d9bf8b;border-radius:0 0 12px 12px;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:12px}.map-node{border:0;padding:0;position:absolute;z-index:2;background:transparent;text-align:center;transform:translate(-50%,-50%);min-width:88px;color:#304b4a}.node-orb{width:57px;height:57px;border-radius:50%;border:3px solid #fffbe7;background:linear-gradient(135deg,#fffbea,#f1e2b4);box-shadow:0 0 0 3px #ae8755,0 6px 10px #28423d4d;display:grid;place-items:center;font-size:28px;margin:0 auto;transition:transform .2s}.map-node:active .node-orb{transform:scale(.91)}.map-node.done .node-orb{background:linear-gradient(#ccefdc,#95ceae);box-shadow:0 0 0 3px #4b9872,0 0 15px #d8f8b4}.node-label{display:block;font-size:10px;font-weight:900;padding:5px 6px;margin-top:7px;background:#fffae9;border-radius:10px;border:1px solid #c6ad76;box-shadow:0 2px 6px #294f4640;max-width:118px}.node-check{position:absolute;top:-6px;right:11px;background:#40956f;color:#fff;border:2px solid #fff;padding:1px 4px;border-radius:100%;font-size:12px}.map-node.bonus .node-orb{background:linear-gradient(#ffe7a7,#edc06f);box-shadow:0 0 0 3px #ae7346,0 0 13px #eaba44}.map-node.bonus.done .node-orb{background:linear-gradient(#d6eedf,#8fceae)}.map-footer{position:absolute;bottom:11px;right:12px;background:#fffbeaeb;padding:6px 9px;border:1px solid #d6bb87;border-radius:10px;font-size:10px;font-weight:800}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(470px,100%);z-index:10;height:calc(70px + env(safe-area-inset-bottom));background:#fffaf0f5;border-top:1px solid #ddd2b3;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px #163d431a}.nav{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#6b7877;background:none;border:0;font-weight:700;padding:0}.nav.active{color:#2b6e6c;background:#e5f0e7}.nav .ico{font-size:24px;line-height:1.2}.panel{background:#fffaf0;border:1.5px solid #dacda9;border-radius:18px;padding:15px;box-shadow:0 4px 12px #263d4410;margin-bottom:13px}.panel-title{font-size:15px;font-weight:900;margin:0 0 10px}.text-sm{font-size:12px;line-height:1.7}.callout{background:#eaf2e4;border:1px solid #a9c7ab;padding:12px;border-radius:14px;font-size:12px;line-height:1.7}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#ecf3e6;color:#477252;font-weight:800}.primary,.secondary,.danger{border:0;border-radius:13px;padding:12px 15px;font-weight:900;font-size:13px;box-shadow:0 4px 0 #0002}.primary{background:linear-gradient(180deg,#cf7e55,#a9553d);color:#fff}.primary:active,.secondary:active,.danger:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}.secondary{background:linear-gradient(#458a84,#2a6768);color:#fff}.danger{background:#f9e3db;color:#a1513e;box-shadow:none}.wide{width:100%}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:800}.field input,.field select{width:100%;border:1px solid #cbbb9e;background:white;border-radius:11px;padding:10px 9px;color:#264853;font-size:13px}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.item{background:#fffdf7;border:2px solid #ddcfb3;border-radius:14px;text-align:center;padding:12px 6px;min-height:101px}.item.selected{border-color:#3b9b80;background:#e4f4eb}.item.disabled{opacity:.35}.item .icon{font-size:31px;display:block;margin:2px}.item b{display:block;font-size:11px;margin-top:5px}.item small{font-size:10px;color:#70817f}.pet-stage{text-align:center;font-size:12px;color:#648178}.pet-box{background:radial-gradient(circle at 50% 55%,#c9e4d4,#eaf3e8 68%);border-radius:20px;padding:10px;text-align:center;position:relative;border:1px solid #b6cdb8}.pet-box svg{max-width:250px;max-height:230px;width:100%}.levelbar{margin:13px 0}.levelbar .bar{margin-top:5px}.room{height:300px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(#c6dbb7 0 69%,#a88663 69% 72%,#be9a77 72%);border:4px solid #c4ac80;box-shadow:inset 0 0 25px #967e5a}.room:before{content:"";position:absolute;width:105px;height:114px;border:9px solid #9a785d;background:linear-gradient(#acd8e1,#b3dace);border-radius:52px 52px 7px 7px;top:28px;right:21px;box-shadow:inset 0 0 0 3px #fff2c9}.room:after{content:"✧";position:absolute;right:62px;top:35px;color:#fff8d0;font-size:46px}.room .furniture{position:absolute;font-size:53px;z-index:2;filter:drop-shadow(2px 4px 2px #0002)}.room .pet-room{position:absolute;width:150px;left:42px;bottom:23px;z-index:3}.modal-bg{position:fixed;inset:0;background:#132e39b5;z-index:30;display:flex;align-items:center;justify-content:center;padding:15px;backdrop-filter:blur(3px)}.modal{width:min(410px,100%);background:linear-gradient(#fffbed,#f6ebd5);border:4px solid #d5b77d;box-shadow:0 18px 60px #112f3b7d,inset 0 0 0 2px #fff;border-radius:21px;padding:18px;max-height:88dvh;overflow-y:auto;position:relative}.close{position:absolute;right:11px;top:10px;border:0;background:#e4d3b0;border-radius:100%;width:31px;height:31px;font-size:21px;color:#705c43}.modal-heading{text-align:center;font-weight:900;font-size:19px;margin:10px 33px 15px;line-height:1.4}.modal-art{height:155px;background:radial-gradient(circle at 50% 70%,#cfdeaa,#9ac2b8 76%);border-radius:15px;display:grid;place-items:center;font-size:76px;border:2px solid #fef7d5;position:relative;overflow:hidden}.modal-art:before{content:"✦　✧　✦";position:absolute;color:#fff6c0;top:12px;letter-spacing:13px;font-size:18px}.reward{display:flex;justify-content:center;gap:9px;margin:12px 0}.reward span{border:1px solid #d6b97a;background:#fffbec;padding:8px 11px;border-radius:11px;font-size:13px;font-weight:900}.celebrate{text-align:center}.celebrate .big{font-size:55px;display:block;animation:rise .7s cubic-bezier(.2,.8,.3,1)}@keyframes rise{0%{transform:translateY(25px) scale(.4);opacity:0}75%{transform:translateY(-10px) scale(1.08);opacity:1}100%{transform:translateY(0) scale(1)}}.celebrate h2{font-size:23px;color:#aa6542}.overlay-pet{height:225px}.history-day{padding:10px 0;border-bottom:1px solid #e4d9be}.history-day strong{font-size:13px}.history-day small{display:block;color:#7c8a80;padding-top:4px}.setting-row{padding:10px 0;border-bottom:1px solid #e8dec7;font-size:13px}.quest-list{display:flex;flex-direction:column;gap:8px}.quest-line{display:flex;align-items:center;justify-content:space-between;border:1px solid #e4d5b5;border-radius:12px;background:white;padding:9px}.quest-line .left{display:flex;gap:9px;align-items:center;font-size:12px;font-weight:700}.quest-line .left>span{font-size:23px}.empty{text-align:center;color:#778783;padding:27px 0;font-size:13px}.notice{position:fixed;z-index:42;bottom:83px;left:50%;transform:translateX(-50%);background:#163d48;color:#fff;padding:12px 15px;min-width:270px;width:max-content;max-width:calc(100% - 36px);border-radius:14px;text-align:center;box-shadow:0 9px 25px #0004;font-size:13px;font-weight:700;animation:rise .25s}.footer-note{text-align:center;color:#7c8982;font-size:10px;line-height:1.5;margin:14px 10px}.section-spacer{height:8px}@media (min-width:480px){.app{border-left:1px solid #cddad0;border-right:1px solid #cddad0}}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Ver 0.3: detailed painted world, still touchable & screen-reader friendly */
+.hero{background:#387c78;isolation:isolate;min-height:262px;border:3px solid #f4deb3;box-shadow:0 12px 32px #18384331}
+.hero-scene{position:absolute;inset:0;background-image:linear-gradient(0deg,#0b334c43,transparent 43%),url('./assets/adventure-map.webp');background-size:cover;background-position:center 30%;transform:scale(1.01)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 68% 48%,#ffed9a38,transparent 42%)}
+.hero-pet{z-index:1;right:-2px;bottom:27px;width:47%;filter:drop-shadow(0 5px 2px #133e3799) drop-shadow(0 0 9px #fffbe595)}
+.hero-title{z-index:3;background:linear-gradient(135deg,#fffaf0,#fff1d6);box-shadow:0 4px 12px #2e433451;border:2px solid #d8b67b}
+.hero-bottom{z-index:3;background:linear-gradient(90deg,#123b4eed,#275f65e9);line-height:1.35}
+.talk{z-index:3;border:2px solid #c8a06b;box-shadow:0 5px 14px #26464155;max-width:58%;bottom:65px;background:#fff8e9f5}
+.map{height:708px;background:#447c76 url('./assets/adventure-map.webp') center center / cover no-repeat;border:4px solid #c69b5f;border-radius:23px;box-shadow:inset 0 0 0 3px #fce5ab,0 12px 32px #163c4c3b;isolation:isolate}
+.map::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12394421,transparent 15%,transparent 80%,#173e3230)}
+.map-sheen{position:absolute;inset:3px;border:2px solid #f5daab8c;border-radius:17px;pointer-events:none;z-index:1}
+.maptag{z-index:4;top:0;color:#fff7e5;background:linear-gradient(125deg,#8a552b,#634124);border:2px solid #f1c77d;border-top:0;letter-spacing:.03em;box-shadow:0 4px 12px #182f267e;font-size:12px;padding:7px 14px}
+.map-node{z-index:3;min-width:91px;max-width:118px;filter:drop-shadow(0 5px 3px #133b3473)}
+.node-orb{width:62px;height:62px;border:3px solid #fff8cf;background:radial-gradient(circle at 35% 20%,#fffdf3,#f6daa2 79%);box-shadow:0 0 0 3px #9d662c,0 0 0 5px #f5ca68aa,0 7px 12px #163f4b8c;position:relative;font-size:29px}
+.node-orb::after{content:'✦';position:absolute;top:-14px;right:-12px;color:#fff4a4;text-shadow:0 1px 5px #6c4a16;font-size:18px;animation:twinkle 2.7s infinite alternate ease-in-out}
+.map-node.done .node-orb{background:radial-gradient(circle,#f0ffdb,#a8d9ac);box-shadow:0 0 0 3px #398a64,0 0 0 5px #e4ffb7,0 0 20px #eeffb8}
+.map-node.bonus .node-orb{background:radial-gradient(circle at 36% 20%,#fff9ce,#e6a251);box-shadow:0 0 0 3px #ac552c,0 0 22px #ffd56f;animation:bonusFloat 2.9s ease-in-out infinite}
+.node-label{display:block;font-size:11px;line-height:1.35;font-weight:900;padding:6px 8px;margin:9px auto 0;color:#5b3828;background:linear-gradient(#fffae6,#f4ddb3);border:2px solid #b47b3b;box-shadow:0 3px 0 #7c5b36,0 5px 10px #182d2690;max-width:118px;border-radius:12px;text-wrap:balance}
+.map-node.done .node-label{border-color:#4e9c71;color:#246443}
+.node-check{z-index:2;top:-8px;right:8px;border:2px solid #fff7c8;padding:2px 6px;box-shadow:0 1px 7px #113b20}
+.map-footer{z-index:3;background:#fff9eae8;border:2px solid #ce9d53;box-shadow:0 3px 10px #15302f6b}
+.pet-box{background:radial-gradient(circle at 50% 45%,#ffebaa9e,transparent 43%),url('./assets/adventure-map.webp') center 30% / cover no-repeat;border:3px solid #e9cf91;box-shadow:0 6px 22px #173e4930}
+.pet-box svg{filter:drop-shadow(0 7px 5px #203c3e66) drop-shadow(0 0 7px #ffe7a8)}
+.evo-scene{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 48%,#fff8d2 0%,#f0d995 32%,#a2cacc 72%,#407e87 100%);border:3px solid #eed090;border-radius:18px;min-height:295px;display:flex;align-items:center;justify-content:space-around;padding:16px 9px;margin-bottom:12px;isolation:isolate}
+.evo-scene::before{content:'';position:absolute;width:340px;height:340px;top:-18px;left:calc(50% - 170px);background:repeating-conic-gradient(from 0deg,#fff9c600 0deg 11deg,#fffbeacc 11deg 17deg,#fff9c600 17deg 31deg);border-radius:50%;animation:evoRotate 13s linear infinite;mix-blend-mode:screen;z-index:-1}
+.evo-form{width:44%;display:flex;flex-direction:column;align-items:center;gap:6px;z-index:2}
+.evo-form svg{width:100%;max-height:174px;filter:drop-shadow(0 0 12px #fff9a9);animation:evoPop .85s cubic-bezier(.2,.8,.2,1) both}
+.evo-form.old svg{filter:grayscale(.45);opacity:.75;transform:scale(.86);animation:none}
+.evo-form .stage-name{font-size:11px;font-weight:900;background:#fff6e5ed;border:1px solid #bb9c5a;padding:4px 7px;border-radius:20px}
+.evo-arrow{font-size:33px;color:#ffea94;filter:drop-shadow(0 2px 1px #7b531a);z-index:3;animation:evoPulse .9s infinite alternate}
+.evo-title{font-size:25px!important;line-height:1.3;color:#8f521d!important;text-shadow:0 1px 0 white}
+.evo-sub{font-size:13px!important;color:#5a5135!important}
+.evo-particles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.evo-particles span{position:absolute;left:50%;top:55%;font-size:24px;color:#fff7b8;text-shadow:0 0 14px #ffca4b;animation:particleFly 1.6s ease-out infinite;animation-delay:var(--delay)}
+.fx-burst{pointer-events:none;position:fixed;inset:0;z-index:100;overflow:hidden}
+.fx-burst span{position:absolute;left:50%;top:48%;font-size:24px;filter:drop-shadow(0 0 5px #fff9c5);animation:particleFly .85s ease-out forwards}
+@keyframes particleFly{0%{transform:translate(-50%,-50%) scale(.1) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6) rotate(120deg);opacity:0}}
+@keyframes evoRotate{to{transform:rotate(360deg)}}
+@keyframes evoPop{0%{opacity:0;transform:scale(.3) translateY(16px)}60%{opacity:1;transform:scale(1.19)}100%{transform:scale(1)}}
+@keyframes evoPulse{to{transform:scale(1.3);filter:drop-shadow(0 0 8px #fff5bc)}}
+@keyframes bonusFloat{50%{transform:translateY(-5px)}}
+@keyframes twinkle{to{opacity:.45;transform:scale(.7) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.evo-scene::before,.evo-form svg,.evo-arrow,.evo-particles span,.fx-burst span,.map-node.bonus .node-orb,.node-orb::after{animation:none!important}}
+
+
+/* Companion selection and art direction */
+.sprite-wrap{display:block;position:relative;width:100%;aspect-ratio:1/1;max-width:300px;margin:auto;filter:drop-shadow(0 8px 8px #123b4735)}
+.sprite-wrap img{width:100%;height:100%;object-fit:contain;display:block;image-rendering:auto}
+.sprite-hat,.sprite-cape{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px #0005)}
+.sprite-hat{top:4%;left:53%;font-size:clamp(18px,5vw,37px);transform:translateX(-50%) rotate(-12deg)}
+.sprite-cape{bottom:24%;left:17%;font-size:clamp(18px,5vw,30px)}
+.hero-pet{width:47%;bottom:20px;right:0;z-index:2;filter:none}
+.hero-pet .sprite-wrap{filter:drop-shadow(0 7px 5px #224a4950)}
+.pet-box .sprite-wrap{width:260px;max-width:100%}
+.room .pet-room .sprite-wrap{width:150px}
+.starter-screen{text-align:center;padding-top:7px}
+.starter-intro{font-size:13px;line-height:1.65;color:#667568;margin:0 0 15px}
+.starter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.starter-card{border:2px solid #cab98e;border-radius:15px;background:linear-gradient(#fffcf2,#eaf2e5);padding:7px 5px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 3px 7px #53674423;transition:transform .12s}
+.starter-card:active{transform:scale(.96)}
+.starter-card .sprite-wrap{width:100%;max-width:113px}
+.starter-card b{font-size:12px;color:#3b514e}
+.starter-card small{font-size:10px;line-height:1.4;color:#647a78}
+.starter-star{font-size:10px;font-weight:800;background:#fff2bf;padding:4px;border-radius:100px;color:#8c642a}
+.starter-description{font-size:11px;color:#7d836e;margin:7px auto 0;line-height:1.7}
+.starter-preview{display:flex;gap:10px;align-items:center;background:#f2f6ed;border:1px solid #d4dec1;border-radius:15px;padding:8px;margin:12px 0}
+.starter-preview .sprite-wrap{width:100px;flex:0 0 100px}
+.starter-preview p{margin:0;text-align:left;font-size:12px;line-height:1.6}
+.modal.starter-modal{max-height:92dvh;overflow-y:auto}
+.evo-suspense{position:relative;min-height:330px;text-align:center;background:radial-gradient(circle,#e7fce3,#9acbc6 47%,#344c75 100%);border-radius:15px;margin-bottom:12px;overflow:hidden;padding:12px}
+.evo-suspense .sprite-wrap{width:min(230px,85%);margin:5px auto;filter:drop-shadow(0 5px 13px #ffffffaa)}
+.evo-suspense.summoning{background:radial-gradient(circle,#ffeabd,#80a9c6 43%,#111d46)}
+.evo-suspense.summoning .sprite-wrap{filter:brightness(0) drop-shadow(0 0 12px #f8f0c3);animation:evoMystery 1.2s ease-in-out infinite alternate}
+.evo-suspense.revealed{background:radial-gradient(circle,#fff6c6,#b7e4d7 56%,#89b9e3)}
+.evo-suspense.revealed .sprite-wrap{animation:evoReveal 1s cubic-bezier(.23,1.3,.35,1) both}
+.evo-suspense .sparkle-cloud{position:absolute;inset:0;pointer-events:none;opacity:.8;background:repeating-conic-gradient(from 0deg,#fff8cd00 0deg,#fff8cd00 15deg,#fff3bc70 18deg,#fff8cd00 21deg,#fff8cd00 42deg);animation:slowSpin 11s linear infinite}
+.evo-suspense .sprite-wrap,.evo-suspense h3,.evo-suspense p{position:relative;z-index:1}
+.evo-suspense h3{color:#264956;font-size:20px;margin:6px 0}
+.evo-suspense.summoning h3{color:#fff5d0}
+.evo-suspense.summoning p{color:#fff}
+.evo-suspense p{font-size:12px;margin:6px 0;color:#385d66}
+.evo-result{font-size:14px;font-weight:850;text-align:center;color:#655227;margin:10px 0 18px}
+.sound-toggle{background:#e8f0e9;border:1px solid #bcd0c1;border-radius:12px;padding:8px;font-weight:700;color:#43685b;font-size:12px}
+@keyframes evoMystery{from{transform:scale(.83);opacity:.55}to{transform:scale(1.1);opacity:1}}
+@keyframes evoReveal{0%{transform:scale(.55) rotate(-7deg);opacity:0}50%{transform:scale(1.16) rotate(3deg);opacity:1}100%{transform:scale(1)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.evo-suspense .sparkle-cloud,.evo-suspense .sprite-wrap{animation:none!important}}
+
+
+/* v0.5: more room for seven quests, and compact hats fitted to each companion stage. */
+.map{height:835px}
+.sprite-wrap .sprite-hat{position:absolute;display:block;height:auto;width:24%;z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px #3e2c2960);transform:translate(-50%,-50%) rotate(-7deg);font-size:initial;bottom:auto;top:28%;left:45%}
+.sprite-forest.stage-0 .sprite-hat{left:50%;top:31%;width:23%}
+.sprite-forest.stage-1 .sprite-hat{left:35%;top:21%;width:24%}
+.sprite-forest.stage-2 .sprite-hat{left:34%;top:13%;width:23%}
+.sprite-forest.stage-3 .sprite-hat{left:66%;top:9%;width:20%}
+.sprite-star.stage-0 .sprite-hat{left:43%;top:29%;width:23%}
+.sprite-star.stage-1 .sprite-hat{left:40%;top:19%;width:23%}
+.sprite-star.stage-2 .sprite-hat{left:39%;top:12%;width:21%}
+.sprite-star.stage-3 .sprite-hat{left:65%;top:9%;width:20%}
+.sprite-ocean.stage-0 .sprite-hat{left:42%;top:34%;width:23%}
+.sprite-ocean.stage-1 .sprite-hat{left:42%;top:18%;width:22%}
+.sprite-ocean.stage-2 .sprite-hat{left:43%;top:11%;width:22%}
+.sprite-ocean.stage-3 .sprite-hat{left:67%;top:7%;width:20%}
+.sprite-wrap .sprite-body{width:100%;height:100%;object-fit:contain;display:block}
+
+/* v0.6: daily rewards, roster and progress journal */
+.bottom{grid-template-columns:repeat(6,minmax(0,1fr));height:calc(73px + env(safe-area-inset-bottom))}
+.nav{font-size:10px;letter-spacing:-.2px;gap:4px}.nav .ico{font-size:22px}
+@media(max-width:360px){.nav{font-size:9px}.nav .ico{font-size:20px}}
+.roster-intro{padding:12px;background:linear-gradient(140deg,#ecf4e9,#f7f0dd);border-radius:14px;font-size:12px;line-height:1.7;margin:10px 0}
+.roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.roster-card{background:#fffcf3;border:2px solid #d5c59c;border-radius:15px;padding:9px 6px;text-align:center;position:relative;box-shadow:0 5px 12px #273f3912;color:var(--ink);min-width:0}
+.roster-card.current{border-color:#3d9877;background:#eaf6e7;box-shadow:0 0 0 2px #9ed0b3}
+.roster-card .sprite-wrap{width:98px;max-width:90%;height:100px}.roster-card strong{display:block;font-size:13px}.roster-card small{display:block;color:#647a75;font-size:10px;line-height:1.5}
+.roster-card .ribbon{position:absolute;top:7px;right:6px;font-size:10px;font-weight:900;color:white;border-radius:7px;background:#378969;padding:3px 6px}
+.pet-mini-roster{display:flex;gap:8px;overflow-x:auto;padding:8px 1px}.pet-mini-roster button{background:#fffbee;border:2px solid #d9ceaa;border-radius:12px;min-width:76px;max-width:85px;padding:5px 3px}.pet-mini-roster .active{border-color:#55a588;background:#e9f5e7}.pet-mini-roster .sprite-wrap{width:62px}.pet-mini-roster small{font-size:10px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gacha-panel{background:radial-gradient(circle at 50% 10%,#f9e8b3 0%,#d6dbf0 45%,#7595a9 100%);border:3px solid #ddc18c;border-radius:23px;text-align:center;padding:18px 15px 20px;overflow:hidden;position:relative;box-shadow:0 12px 25px #20364825}
+.gacha-panel:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% 45%,#fff8d600 0 11deg,#fff5cd33 12deg 18deg,#fff8d600 19deg 28deg)}
+.gacha-panel>*{position:relative}.gacha-panel h2{font-size:21px;color:#5b4169;margin:5px 0}.gacha-panel p{font-size:12px;color:#46596c;line-height:1.8}
+.gacha-chest{font-size:86px;margin:14px auto 12px;filter:drop-shadow(0 8px 4px #674d4c55);animation:treasureFloat 3.2s ease-in-out infinite}
+@keyframes treasureFloat{50%{transform:translateY(-7px)}}
+.gacha-prize{font-size:74px;line-height:1.4;animation:treasureFloat 2.4s infinite}
+.gacha-spin{font-size:83px;animation:gachaShake .3s ease-in-out infinite alternate}
+@keyframes gachaShake{from{transform:rotate(-10deg) scale(.96)}to{transform:rotate(10deg) scale(1.09)}}
+.gacha-countdown{background:#ffffffb6;border-radius:12px;padding:8px 12px;font-size:12px;font-weight:900;color:#664c75;margin:9px auto}
+.gacha-badge{display:inline-block;border-radius:20px;padding:5px 12px;font-size:11px;background:#f9e6ac;color:#674b2d;font-weight:900}
+.history-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:15px}
+.history-stat{background:#fff9ec;padding:12px 4px;border-radius:14px;border:1px solid #ddcda7;text-align:center}.history-stat strong{display:block;font-size:23px;color:#3e7166}.history-stat span{font-size:11px;color:#6a7875}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}
+.cal-cell{text-align:center;min-width:0;padding:7px 0;border-radius:10px;background:#f4f0e5;font-size:11px;color:#71817e}
+.cal-cell.worked{background:#d1ead6;color:#31634c;font-weight:900;border:1px solid #80c29a}
+.cal-cell.today{outline:2px solid #b99143}.cal-cell.future{opacity:.3}.cal-head{font-size:10px;font-weight:900;color:#668078;text-align:center}
+.history-day{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid #e8e0cb;padding:10px 0}.history-day small{line-height:1.8;color:#647770}
+.growth-note{border-left:4px solid #b9a05e;background:#fcf5e0;padding:12px;border-radius:10px;font-size:12px;line-height:1.8}
+.item .icon{font-size:29px}.skin-glow{position:absolute;inset:12% 14%;border-radius:100%;box-shadow:0 0 28px 10px #dba2e888;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.gacha-chest,.gacha-prize,.gacha-spin{animation:none}}
+
+</style>
+</head>
+<body><main class="app" id="app"></main>
+<script>
+(function(){
+'use strict';
+const STORE='ouchiQuest_demo_2026_v1';
+const thresholds=[0,20,60,120,210,330,480,660,870,1110];
+const species={
+ forest:{name:'モコリン',title:'森の相棒',description:'草木が大好き。元気いっぱいの小さな森の守り手。',color:'#78b17d'},
+ star:{name:'ルミドラ',title:'星空の相棒',description:'夜空の星を集める、勇気のある小さなドラゴン。',color:'#868ac9'},
+ ocean:{name:'ナギル',title:'水辺の相棒',description:'水あそびと探検が大好きな、やさしい仲間。',color:'#6dafc1'},
+ moon:{name:'ルナミィ',title:'月あかりの相棒',description:'花と月が大好きな、好奇心いっぱいのふしぎな子。',color:'#d69fbe'},
+ amber:{name:'コハク',title:'宝石の森の相棒',description:'光る石を見つけるのが得意な、元気な森の探検家。',color:'#c89559'}
+};
+function activeId(k){return k.activeCompanion||k.starter||'forest'}
+function speciesOf(k){return species[activeId(k)]||species.forest}
+function companionName(k){return (k.petNames&&k.petNames[activeId(k)]||'').trim()||speciesOf(k).name}
+function gear(k){if(!k.equippedBySpecies)k.equippedBySpecies={};if(!k.equippedBySpecies[activeId(k)])k.equippedBySpecies[activeId(k)]={hat:null,cape:null,skin:null};return k.equippedBySpecies[activeId(k)]}
+const catalog={
+ explorerHat:{name:'たんけん帽子',icon:'🎩',type:'hat'},
+ blueRibbon:{name:'あおいリボン',icon:'🎀',type:'hat'},
+ greenCape:{name:'ぼうけんマント',icon:'🧥',type:'cape'},
+ starCape:{name:'星のマント',icon:'🌠',type:'cape'},
+ skinRose:{name:'さくら色スキン',icon:'🌸',type:'skin'},
+ skinSky:{name:'そら色スキン',icon:'🫧',type:'skin'},
+ skinGold:{name:'きらめきスキン',icon:'✨',type:'skin'},
+ lamp:{name:'ほしのランプ',icon:'🏮',type:'room'},
+ rug:{name:'ほしのラグ',icon:'🟡',type:'room'},
+ shelf:{name:'木のほんだな',icon:'📚',type:'room'},
+ flower:{name:'花のかざり',icon:'💐',type:'room'},
+ plant:{name:'みどりの鉢植え',icon:'🪴',type:'room'},
+ nightlight:{name:'おつきさまランプ',icon:'🌙',type:'room'}
+};
+const standard=[{id:'q1',name:'はしセットを出す',icon:'🥢',xp:10,desc:'ごはんで使ったものを、きめた場所にもどそう。'}, {id:'q2',name:'水とうを出す',icon:'🥤',xp:10,desc:'水とうをカバンから出しておこう。'}, {id:'q3c',name:'算数プリント',icon:'🔢',xp:10,desc:'算数プリントにチャレンジ！'}, {id:'q3a',name:'学習カード',icon:'🗂️',xp:10,desc:'今日の学習カードに取り組もう。'}, {id:'q3b',name:'漢字練習',icon:'✏️',xp:10,desc:'今日の漢字をていねいに練習しよう。'}, {id:'q4',name:'おふろに入る',icon:'🛁',xp:15,desc:'きょうもすっきり。おふろのいずみへ！'}, {id:'q5',name:'はみがきをする',icon:'🪥',xp:10,desc:'はをピカピカにして、冒険をしめくくろう。'}];
+const bonusList=[{id:'b1',name:'ランドセルをととのえよう',icon:'🎒',xp:20,item:'explorerHat',desc:'ランドセルの中を整理して、明日の準備をしよう。'}, {id:'b2',name:'おへやをすっきり',icon:'🧹',xp:20,item:'lamp',desc:'おへやのものを、いつもの場所にもどそう。'}];
+const newKid=(name,id)=>({id,name,starter:null,activeCompanion:null,petName:'',petNames:{},equippedBySpecies:{},draws:{},quests:JSON.parse(JSON.stringify(standard)),logs:[],equipped:{hat:null,cape:null},placed:[],notif:{after:true,time:'16:30',before:true,sleep:'21:00',minutes:30}});
+let state;try{state=JSON.parse(localStorage.getItem(STORE))}catch(e){};
+if(!state||!Array.isArray(state.kids))state={kids:[newKid('ひまり','kid1'),newKid('あおい','kid2')],selected:'kid1',dayOffset:0,tab:'map'};
+// v0.6: migrate the old localStorage data in place without losing quest history.
+function migrateProfile(profile){
+  if(!Array.isArray(profile.logs))profile.logs=[];
+  if(!Array.isArray(profile.quests))profile.quests=JSON.parse(JSON.stringify(standard));
+  const oldIndex=profile.quests.findIndex(q=>q.id==='q3'&&q.name==='しゅくだいをする');
+  if(oldIndex>=0)profile.quests.splice(oldIndex,1,...standard.filter(q=>['q3a','q3b','q3c'].includes(q.id)).map(q=>({...q})));
+  const learning=profile.quests.find(q=>q.id==='q3a');
+  if(learning&&learning.name==='音読をする'){learning.name='学習カード';learning.icon='🗂️';learning.desc='今日の学習カードに取り組もう。'}
+  const kanji=profile.quests.find(q=>q.id==='q3b');
+  if(kanji&&kanji.name==='漢字練習をする')kanji.name='漢字練習';
+  const homeworkPositions=profile.quests.filter(q=>['q3a','q3b','q3c'].includes(q.id));
+  if(homeworkPositions.length===3){
+    const i=profile.quests.findIndex(q=>['q3a','q3b','q3c'].includes(q.id));
+    profile.quests=profile.quests.filter(q=>!['q3a','q3b','q3c'].includes(q.id));
+    profile.quests.splice(i,0,...['q3c','q3a','q3b'].map(id=>homeworkPositions.find(q=>q.id===id)));
+  }
+  if(typeof profile.petName!=='string')profile.petName='';
+  if(!profile.petNames||typeof profile.petNames!=='object')profile.petNames={};
+  if(profile.petName&&profile.starter&&!profile.petNames[profile.starter])profile.petNames[profile.starter]=profile.petName;
+  if(!profile.activeCompanion)profile.activeCompanion=profile.starter||null;
+  if(!profile.equippedBySpecies||typeof profile.equippedBySpecies!=='object')profile.equippedBySpecies={};
+  if(profile.starter&&!profile.equippedBySpecies[profile.starter])profile.equippedBySpecies[profile.starter]={...(profile.equipped||{}),skin:null};
+  if(!profile.draws||typeof profile.draws!=='object')profile.draws={};
+  if(!Array.isArray(profile.placed))profile.placed=[];
+  if(!profile.notif)profile.notif={after:true,time:'16:30',before:true,sleep:'21:00',minutes:30};
+  for(const log of profile.logs){if(!log.species)log.species=profile.starter||'forest';if(log.id==='q3a'&&log.title==='音読をする')log.id='legacy-read-aloud';}
+}
+state.kids.forEach(migrateProfile);
+if(state.soundOn===undefined)state.soundOn=true;
+const $=document.getElementById('app');let modal=null,noticeTimeout=null,evoTimer=null,gachaTimer=null,currentEvo=null,audioCtx=null;
+function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function kid(){return state.kids.find(k=>k.id===state.selected)||state.kids[0]}
+function realToday(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function today(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+(state.dayOffset||0));return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function shortDay(day){const d=new Date(day+'T12:00:00');return `${d.getMonth()+1}/${d.getDate()}`}
+function normalLog(k,day=today()){return k.logs.filter(x=>x.kind==='normal'&&x.day===day&&k.quests.some(q=>q.id===x.id))}
+function completed(k,id,day=today()){return k.logs.some(x=>x.kind==='normal'&&x.day===day&&x.id===id)}
+function bonusDone(k,id){return k.logs.some(x=>x.kind==='bonus'&&x.id===id)}
+function xp(k){return k.logs.filter(x=>(x.species||k.starter)===activeId(k)).reduce((n,x)=>n+(Number(x.xp)||0),0)}
+function totalXP(k){return k.logs.reduce((n,x)=>n+(Number(x.xp)||0),0)}
+function level(k){let n=1;thresholds.forEach((v,i)=>{if(xp(k)>=v)n=i+1});return n}
+function nextXP(k){const l=level(k);return l<10?thresholds[l]:thresholds[9]}
+function activeDays(k){return new Set(k.logs.filter(x=>x.kind==='normal'&&(x.species||k.starter)===activeId(k)).map(x=>x.day)).size}
+function totalActiveDays(k){return new Set(k.logs.filter(x=>x.kind==='normal').map(x=>x.day)).size}
+function evolved(k){const normalCount=k.logs.filter(x=>x.kind==='normal'&&(x.species||k.starter)===activeId(k)).length;const days=activeDays(k);if(days>=14)return 3;if(days>=5)return 2;if(normalCount>=Math.min(2,Math.max(k.quests.length,1)))return 1;return 0}
+function items(k){return new Set([...k.logs.filter(x=>x.kind==='bonus'&&x.item).map(x=>x.item),...Object.values(k.draws||{}).filter(x=>x&&x.item).map(x=>x.item)])}
+function labelForStage(i){return ['はじめの姿','こども','せいちょう','最終進化'][i]}
+function mascot(stage,eq={},size,owner){
+ const k=owner||kid(),sp=k.starter||k.activeCompanion||'forest',meta=species[sp]||species.forest,step=Math.max(0,Math.min(3,Number(stage)||0));
+ const hatFile=eq.hat==='explorerHat'?'explorer-hat.svg':eq.hat==='blueRibbon'?'blue-ribbon.svg':null;
+ const cape=eq.cape==='starCape'?'🌠':eq.cape?'🧣':'';
+ const filters={skinRose:'hue-rotate(316deg) saturate(1.1)',skinSky:'hue-rotate(165deg) saturate(1.12)',skinGold:'sepia(.18) saturate(1.45) brightness(1.05)'};
+ const filter=filters[eq.skin]||'none';
+ return `<div class="sprite-wrap sprite-${sp} stage-${step}" role="img" aria-label="${esc(companionName(k))}・${esc(labelForStage(step))}"><img class="sprite-body" style="filter:${filter}" src="./assets/companions/${sp}-${step}.webp" alt="" loading="eager" decoding="async">${hatFile?`<img class="sprite-hat" src="./assets/items/${hatFile}" alt="" aria-hidden="true">`:''}${cape?`<span class="sprite-cape" aria-hidden="true">${cape}</span>`:''}</div>`;
+}
+function landscapeSVG(){return `<svg class="landscape" viewBox="0 0 470 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a3d8db"/><stop offset="1" stop-color="#e9e9bb"/></linearGradient></defs><rect width="470" height="260" fill="url(#sky)"/><circle cx="357" cy="67" r="33" fill="#f8e5aa"/><path d="M0 152L73 53l56 70 69-103 77 118 68-75 77 93 50-40v140H0" fill="#8eb9af"/><path d="M0 168Q120 109 235 176Q355 105 470 157v103H0" fill="#70a48e"/><path d="M0 210Q100 155 193 214Q332 164 470 213v47H0" fill="#508a78"/><g transform="translate(318 113)"><rect x="8" y="19" width="71" height="54" rx="2" fill="#e9ddb3"/><path d="M0 21L45-20 88 21" fill="#b98366"/><rect x="36" y="44" width="18" height="29" fill="#657c7c"/><rect x="11" y="34" width="13" height="15" fill="#9edbd9"/><path d="M97 71V22h30v49" fill="#dfc89f"/><path d="M94 22l18-24 18 24" fill="#bc8872"/></g><path d="M0 239Q136 183 273 252Q367 196 470 226v34H0" fill="#477964"/><g fill="#2c766d"><circle cx="35" cy="170" r="47"/><circle cx="55" cy="146" r="33"/><circle cx="19" cy="129" r="29"/><circle cx="440" cy="176" r="53"/><circle cx="460" cy="138" r="37"/></g></svg>`}
+function mapSVG(){return `<svg viewBox="0 0 390 640" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bgmap" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91c9d6"/><stop offset=".37" stop-color="#b4d9c5"/><stop offset="1" stop-color="#83b38b"/></linearGradient><linearGradient id="water" x2="1" y2="1"><stop stop-color="#8fcedb"/><stop offset="1" stop-color="#c8e9e0"/></linearGradient></defs><rect width="390" height="640" fill="url(#bgmap)"/><path d="M0 116Q140 44 260 112T390 74V0H0" fill="#9bcede"/><path d="M0 225Q115 173 190 215Q294 149 390 185V640H0" fill="#81b49a"/><path d="M0 461Q89 435 160 478Q273 405 390 452V640H0" fill="#74aa83"/><path d="M340 95Q242 180 300 284Q378 349 269 424Q204 494 310 640" stroke="#6bbac7" stroke-width="43" fill="none" opacity=".85"/><path d="M340 95Q242 180 300 284Q378 349 269 424Q204 494 310 640" stroke="#bce5de" stroke-width="19" fill="none" opacity=".85"/><path d="M178 590C36 510 272 500 122 415C11 342 289 332 158 245C65 183 289 161 207 66" stroke="#a17d52" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M178 590C36 510 272 500 122 415C11 342 289 332 158 245C65 183 289 161 207 66" stroke="#f1dba7" stroke-width="19" fill="none" stroke-linecap="round" stroke-dasharray="10 10"/><g opacity=".9"><path d="M220 75l-35-40-26 40z" fill="#b4c6bd"/><path d="M280 93l-42-56-36 56z" fill="#8bb4b1"/><path d="M176 54l9-20 10 20z" fill="#f6fbec"/></g><g transform="translate(255 18)"><rect x="-18" y="27" width="61" height="41" fill="#eee5ce" stroke="#a59b89" stroke-width="3"/><rect x="-2" y="3" width="27" height="65" fill="#f5e7c9" stroke="#a59b89" stroke-width="3"/><path d="M-8 6l24-24 24 24" fill="#aa7867"/><path d="M-29 26L12-3l44 29" fill="#bb8d74"/><rect x="9" y="42" width="13" height="26" fill="#69848a"/></g><g fill="#3b806d"><circle cx="36" cy="86" r="36"/><circle cx="18" cy="123" r="24"/><circle cx="70" cy="126" r="30"/><circle cx="49" cy="275" r="32"/><circle cx="26" cy="316" r="39"/><circle cx="343" cy="213" r="44"/><circle cx="377" cy="241" r="25"/><circle cx="348" cy="399" r="42"/><circle cx="375" cy="427" r="29"/><circle cx="45" cy="542" r="49"/><circle cx="370" cy="582" r="45"/></g><g fill="#599976"><circle cx="46" cy="80" r="24"/><circle cx="49" cy="265" r="20"/><circle cx="342" cy="200" r="26"/><circle cx="348" cy="388" r="25"/><circle cx="42" cy="525" r="24"/></g><g transform="translate(9 571)"><rect x="9" y="10" width="55" height="37" fill="#e9ddbd"/><path d="M0 12l37-28 38 28" fill="#af7f5e"/><rect x="25" y="27" width="15" height="20" fill="#7b918d"/></g><g fill="#f0e5ab"><circle cx="10" cy="215" r="3"/><circle cx="73" cy="197" r="3"/><circle cx="113" cy="290" r="3"/><circle cx="348" cy="344" r="3"/><circle cx="39" cy="479" r="3"/><circle cx="80" cy="442" r="3"/><circle cx="370" cy="523" r="3"/></g></svg>`}
+function top(){const k=kid();return `<header class="header"><div class="header-top"><div class="brand">🏡 おうちクエスト<small>今日のやることが、ぼうけんになる。</small></div><button class="profile-button" data-act="choose-profile"><span>🧒</span>${esc(k.name)} ▾</button></div><div class="top-sub"><span>🌿 ${shortDay(today())}のぼうけん　<span style="opacity:.7">Ver.0.6</span></span><span class="xp-chip">⭐ Lv.${level(k)} / ${xp(k)} XP</span></div></header>`}
+function renderMap(){const k=kid(),done=normalLog(k).length,total=k.quests.length,st=evolved(k);let n=Math.min(100,total?done/total*100:0);let html=`<div class="hero"><div class="hero-scene" aria-hidden="true"></div><div class="hero-title"><strong>きょうの ぼうけん</strong><small>${esc(k.name)}の相棒・${esc(companionName(k))}</small></div><div class="hero-pet">${mascot(st,gear(k))}</div><div class="talk">${st===0?'クエストを2つクリアして、ぼくを進化させよう！':done===total?'きょうも大かつやく！':`あと${total-done}こで ゴール！`}</div><div class="hero-bottom"><span>🏁 ${done}/${total} クリア</span><span>${st===0?'🌱 初日の進化をめざそう！':`🌟 ${labelForStage(st)}`}</span></div></div><div class="progress"><div class="bar" aria-label="クエスト進捗"><span style="width:${n}%"></span></div><b>${Math.round(n)}%</b></div><div class="section-label"><h2>🗺️ ぼうけんマップ</h2><button class="mini-btn" data-act="new-quest">＋ クエストをつくる</button></div><section class="map"><div class="map-sheen" aria-hidden="true"></div><span class="maptag">⚑ きょうの冒険ルート</span>`;
+const points=[[30,90],[60,78],[36,66],[61,54],[31,42],[59,30],[36,18]];
+k.quests.forEach((q,i)=>{const pos=points[i%points.length];const d=completed(k,q.id);html+=`<button class="map-node ${d?'done':''}" data-act="quest" data-id="${esc(q.id)}" style="left:${pos[0]}%;top:${pos[1]}%"><span class="node-orb">${esc(q.icon)}</span>${d?'<span class="node-check">✓</span>':''}<span class="node-label">${esc(q.name)}</span></button>`});
+const bp=[[82,61],[81,37]];bonusList.forEach((b,i)=>{let p=bp[i],d=bonusDone(k,b.id);html+=`<button class="map-node bonus ${d?'done':''}" data-act="bonus" data-id="${b.id}" style="left:${p[0]}%;top:${p[1]}%"><span class="node-orb">${d?'✅':'🎁'}</span><span class="node-label">${d?'おたからゲット':'ボーナス'}</span></button>`});
+html+=`<div class="map-footer">✨ 好きな順番でチャレンジOK！</div></section><p class="footer-note">宝箱は特別ミッション。着せ替えアイテムをゲットできます。</p>`;
+if(done===total&&total>0)html+=`<button class="primary wide" data-act="complete-day">🏰 きょうの冒険コンプリートを見る</button>`;
+return html}
+function renderCompanion(){
+const k=kid(),st=evolved(k),inv=items(k),lv=level(k),minxp=thresholds[lv-1],maxxp=nextXP(k),progress=lv>=10?100:Math.min(100,(xp(k)-minxp)/(maxxp-minxp)*100),eq=gear(k);
+const roster=Object.entries(species).map(([id,sp])=>`<button class="${activeId(k)===id?'active':''}" data-act="activate-pet" data-id="${id}" aria-label="${esc(sp.name)}にきりかえる">${mascot(stageFor(k,id),gearFor(k,id),null,{starter:id,petNames:k.petNames,activeCompanion:id})}<small>${esc((k.petNames||{})[id]||sp.name)}</small></button>`).join('');
+return `<div class="section-label"><h2>🐾 なかまのひろば</h2><span class="pill">手持ち ${Object.keys(species).length}匹</span></div><div class="pet-mini-roster">${roster}</div><div class="pet-box">${mascot(st,eq)}<div class="pet-stage">${esc(companionName(k))} ・ ${labelForStage(st)}のすがた</div><div class="levelbar"><div class="row"><b>⭐ ${xp(k)} XP / Lv.${lv}</b><span class="muted">${lv>=10?'レベルMAX':`つぎのLvまで ${maxxp-xp(k)} XP`}</span></div><div class="bar"><span style="width:${progress}%"></span></div></div><div class="callout">${st===0?'この子で2つのクエストをクリアすると初進化！':st===1?`次の進化はこの子の活動5日目。今は${activeDays(k)}日！`:st===2?`最終進化はこの子の活動14日目。今は${activeDays(k)}日！`:'最終進化おめでとう！'}</div></div><button class="mini-btn wide" style="margin:10px 0 8px" data-act="rename-pet">✏️ この子の名前を変える</button><button class="secondary wide" data-act="open-roster">🐾 手持ちのなかまを見る・きりかえる</button><button style="margin-top:8px" class="sound-toggle wide" data-act="toggle-sound">${state.soundOn?'🔊 音をオフにする':'🔇 音をオンにする'}</button><div class="section-label"><h2>🎒 きせかえ・スキン</h2><span class="muted">ガチャでアイテムをゲット</span></div><div class="items">${Object.entries(catalog).filter(([id,v])=>v.type!=='room').map(([id,v])=>`<button class="item ${inv.has(id)?'':'disabled'} ${Object.values(eq).includes(id)?'selected':''}" data-act="equip" data-id="${id}" ${inv.has(id)?'':'disabled'}><span class="icon">${v.icon}</span><b>${v.name}</b><small>${!inv.has(id)?'まだ持っていない':Object.values(eq).includes(id)?'そうび中':'つける'}</small></button>`).join('')}</div>`}
+function gearFor(k,id){return (k.equippedBySpecies||{})[id]||{}}
+function xpFor(k,id){return k.logs.filter(x=>(x.species||k.starter)===id).reduce((n,x)=>n+(Number(x.xp)||0),0)}
+function activeDaysFor(k,id){return new Set(k.logs.filter(x=>x.kind==='normal'&&(x.species||k.starter)===id).map(x=>x.day)).size}
+function stageFor(k,id){const ns=k.logs.filter(x=>x.kind==='normal'&&(x.species||k.starter)===id).length,days=activeDaysFor(k,id);return days>=14?3:days>=5?2:ns>=2?1:0}
+function levelFor(k,id){const n=xpFor(k,id);let level=1;thresholds.forEach((v,i)=>{if(n>=v)level=i+1});return level}
+function renderRoster(){const k=kid();return `<div class="section-label"><h2>🐾 手持ちのなかまたち</h2><span class="pill">${Object.keys(species).length}匹</span></div><div class="roster-intro">選んでいる相棒だけにクエストのXPが入るよ。ほかの相棒にきりかえても、今までのレベルと進化はそのまま！</div><div class="roster-grid">${Object.entries(species).map(([id,sp])=>`<button class="roster-card ${activeId(k)===id?'current':''}" data-act="activate-pet" data-id="${id}">${activeId(k)===id?'<span class="ribbon">育成中</span>':''}${mascot(stageFor(k,id),gearFor(k,id),null,{starter:id,activeCompanion:id,petNames:k.petNames})}<strong>${esc((k.petNames||{})[id]||sp.name)}</strong><small>${esc(sp.title)}</small><small>Lv.${levelFor(k,id)} ・ ${xpFor(k,id)} XP</small><small>${activeId(k)===id?'いま育てている子':'タップして育てる'}</small></button>`).join('')}</div><p class="footer-note">ガチャで手に入れた服やスキンは、どの相棒にも着せられるよ。</p>`}
+function renderRoom(){const k=kid(),inv=items(k),room=Object.entries(catalog).filter(([id,v])=>v.type==='room');return `<div class="section-label"><h2>🏠 ひみつの部屋</h2><span class="pill">アイテムでかざろう</span></div><div class="room">${k.placed.includes('rug')?'<span class="furniture" style="left:43%;bottom:6px;font-size:65px">🟡</span>':''}${k.placed.includes('shelf')?'<span class="furniture" style="right:18px;top:108px">📚</span>':''}${k.placed.includes('lamp')?'<span class="furniture" style="left:12px;top:92px">🏮</span>':''}${k.placed.includes('flower')?'<span class="furniture" style="right:25px;bottom:21px">💐</span>':''}${k.placed.includes('plant')?'<span class="furniture" style="right:11px;bottom:66px">🪴</span>':''}${k.placed.includes('nightlight')?'<span class="furniture" style="left:15px;top:24px">🌙</span>':''}${(k.stardust||0)>0?'<span class="furniture" style="right:43px;top:19px;font-size:32px">✨</span>':''}<div class="pet-room">${mascot(evolved(k),gear(k))}</div></div><div class="section-label"><h2>🧰 おへやのアイテム</h2></div><div class="items">${room.map(([id,v])=>`<button class="item ${inv.has(id)?'':'disabled'} ${k.placed.includes(id)?'selected':''}" data-act="place" data-id="${id}" ${inv.has(id)?'':'disabled'}><span class="icon">${v.icon}</span><b>${v.name}</b><small>${!inv.has(id)?'まだ持っていない':k.placed.includes(id)?'かざり中':'かざる'}</small></button>`).join('')}</div><p class="footer-note">アイテムは何度でもつけ外しできます。使ってもなくなりません。</p>`}
+function renderHistory(){
+ const k=kid(),allDays=[...new Set(k.logs.filter(x=>x.kind==='normal').map(x=>x.day))],days=[...new Set(k.logs.map(x=>x.day))].sort().reverse();
+ const last=days.length&&days[0]>today()?days[0]:today();const end=new Date(last+'T12:00:00');
+ const cells=Array.from({length:28},(_,i)=>{const d=new Date(end);d.setDate(d.getDate()-27+i);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')});
+ const weekHeads=['月','火','水','木','金','土','日'];const firstWeekday=(new Date(cells[0]+'T12:00:00').getDay()+6)%7;
+ const stamps=[...Array(firstWeekday).fill('') ,...cells];
+ const count=k.logs.filter(x=>x.kind==='normal').length;
+ const weeks=days.filter(x=>x>=cells[0]&&x<=last).length;
+ return `<div class="section-label"><h2>📔 毎日のがんばり</h2><span class="pill">${esc(k.name)}の記録</span></div><div class="history-summary"><div class="history-stat"><strong>${totalActiveDays(k)}</strong><span>がんばった日</span></div><div class="history-stat"><strong>${count}</strong><span>通常クエスト</span></div><div class="history-stat"><strong>${totalXP(k)}</strong><span>合計XP</span></div></div><div class="panel"><h3 class="panel-title">🗓️ これまでのカレンダー</h3><p class="text-sm">クエストを1つでもクリアした日は、緑色に光るよ。</p><div class="calendar-grid">${weekHeads.map(x=>`<div class="cal-head">${x}</div>`).join('')}${stamps.map(day=>day?`<div class="cal-cell ${allDays.includes(day)?'worked':''} ${day===realToday()?'today':''} ${day>last?'future':''}" title="${day}">${parseInt(day.slice(8),10)}${allDays.includes(day)?'<div style="font-size:11px">✦</div>':''}</div>`:'<div></div>').join('')}</div><p class="footer-note">${shortDay(cells[0])}〜${shortDay(last)} の28日間 ／ 休んだ日もこれまでのがんばりは消えません。</p></div><div class="growth-note">🌱 がんばった回数だけ、相棒との冒険がたまっていくよ。今育てている ${esc(companionName(k))} は Lv.${level(k)}！</div><div class="panel" style="margin-top:13px"><h3 class="panel-title">📚 これまでのクエスト</h3>${!days.length?'<div class="empty">最初のクエストをクリアしよう！</div>':days.slice(0,60).map(day=>{const logs=k.logs.filter(x=>x.day===day);return `<div class="history-day"><strong>🌿 ${shortDay(day)}（${logs.length}件・${logs.reduce((n,x)=>n+(Number(x.xp)||0),0)} XP）</strong><small>${logs.map(x=>`${x.kind==='bonus'?'🎁':'✓'} ${esc(x.title)}`).join('　')}</small></div>`}).join('')}</div><div class="panel"><h3 class="panel-title">🎁 ログインボーナスのきろく</h3>${Object.keys(k.draws||{}).length===0?'<p class="text-sm">毎日ひらいて、ガチャを引いてみよう！</p>':Object.keys(k.draws).sort().reverse().slice(0,20).map(day=>{const entry=k.draws[day];return `<div class="history-day"><strong>${shortDay(day)}</strong><small>${entry.item?`${catalog[entry.item]?.icon||'🎁'} ${esc(catalog[entry.item]?.name||'アイテム')}`:'✨ きらめきのかけら'}</small></div>`}).join('')}</div>`;
+}
+function renderSettings(){const k=kid();return `<div class="section-label"><h2>⚙️ おうちのせってい</h2><span class="pill">保護者向け</span></div><div class="callout" style="margin-bottom:12px">これは試作版のため、保護者画面の暗証番号は省略しています。公開するiPhoneアプリでは保護機能を追加します。</div><div class="panel"><h3 class="panel-title">👨‍👩‍👧 きょうだいプロフィール</h3><div class="quest-list">${state.kids.map(p=>`<button class="quest-line" data-act="switch-kid" data-id="${p.id}"><span class="left"><span>🧒</span>${esc(p.name)}</span><span class="pill">${p.id===k.id?'えらんでいる':'きりかえる'}</span></button>`).join('')}</div><form id="add-kid" style="margin-top:12px" class="row"><input style="width:70%;padding:10px;border-radius:10px;border:1px solid #ccbda0" name="name" maxlength="12" placeholder="子どものニックネーム" required/><button class="secondary" type="submit">追加</button></form><button style="margin-top:10px" class="mini-btn wide" data-act="rename-child">✏️ 子どもの表示名を変える</button></div><div class="panel"><h3 class="panel-title">🧭 ${esc(k.name)}のクエスト</h3><div class="quest-list">${k.quests.map(q=>`<div class="quest-line"><div class="left"><span>${esc(q.icon)}</span><span>${esc(q.name)}<br><small style="color:#77908a">${q.xp} XP</small></span></div><button class="mini-btn" data-act="edit-quest" data-id="${esc(q.id)}">へんしゅう</button></div>`).join('')}</div><button style="margin-top:10px" class="secondary wide" data-act="new-quest">＋ クエストをつくる</button></div><div class="panel"><h3 class="panel-title">🔔 やさしい通知（設定イメージ）</h3><p class="text-sm">iPhoneへの本物の通知は、ネイティブアプリ化した段階で実装します。このデモでは通知画面をお試しできます。</p><div class="formrow"><label class="field">帰宅後の時刻<input type="time" id="after-time" value="${esc(k.notif.time)}"></label><label class="field">就寝時刻<input type="time" id="sleep-time" value="${esc(k.notif.sleep)}"></label></div><div class="formrow"><label class="field">寝る何分前？<select id="minutes">${[15,30,45,60].map(n=>`<option value="${n}" ${k.notif.minutes==n?'selected':''}>${n}分前</option>`).join('')}</select></label><div class="field">&nbsp;<button class="secondary" data-act="test-notice">通知をおためし</button></div></div><button class="mini-btn wide" data-act="save-notif">通知の設定を保存</button></div><div class="panel"><h3 class="panel-title">🧪 成長テスト（この試作版だけ）</h3><p class="text-sm">進化の速さを試せるよう、体験版だけの日付送り機能を用意しました。次の日に進むと通常クエストをもう一度クリアできます。</p><div class="row"><span class="pill">体験中の日付 ${shortDay(today())}</span><button class="secondary" data-act="next-day">翌日へ →</button></div><button style="margin-top:16px" class="danger wide" data-act="reset">体験データを最初からやり直す</button></div><div class="panel"><h3 class="panel-title">💾 がんばりのバックアップ</h3><p class="text-sm">同じURLで更新すれば、この端末の記録は引き継がれます。別のURLへ移すときや、消失が心配なときは保存してください。</p><button class="secondary wide" data-act="export-save">記録をファイルに保存する</button><button class="mini-btn wide" style="margin-top:10px" data-act="import-save">保存した記録から復元する</button><input type="file" id="restore-file" accept=".json,application/json" style="display:none"></div>`}
+function renderGacha(){const k=kid(),stamp=realToday(),draw=k.draws[stamp],owned=items(k),total=Object.keys(catalog).length;
+return `<div class="section-label"><h2>🎁 まいにちガチャ</h2><span class="pill">1日1回・無料</span></div><div class="gacha-panel"><span class="gacha-badge">✨ ログインボーナス</span><h2>${draw?'今日のおたから、ゲット！':'きょうの おたからを ひこう！'}</h2><div class="gacha-chest">${draw?(draw.item?catalog[draw.item].icon:'✨'):'🎁'}</div><p>${draw?`今日は ${draw.item?esc(catalog[draw.item].name):'きらめきのかけら'} をゲットしたよ！`: '毎日ブラウザで開くと、1回だけガチャがひけるよ。'}</p><button class="primary wide" ${draw?'disabled style="opacity:.7"':''} data-act="draw-gacha">${draw?'あしたのお楽しみ！':'✨ 無料でガチャをひく！'}</button><p>XPやキャラクター進化には影響しません。<br>帽子・スキン・おへやの飾りだけが当たります。</p></div><div class="panel" style="margin-top:14px"><h3 class="panel-title">🧰 アイテムコレクション　${owned.size}/${total}</h3><div class="items">${Object.entries(catalog).map(([id,v])=>`<div class="item ${owned.has(id)?'':'disabled'}"><span class="icon">${owned.has(id)?v.icon:'❔'}</span><b>${owned.has(id)?v.name:'ひみつのおたから'}</b><small>${owned.has(id)?'ゲット！':'まだ持っていない'}</small></div>`).join('')}</div></div><p class="footer-note">ガチャの記録はこのブラウザに保存されます。お金はかからず、同じアイテムはすべて集めるまで出ません。</p>`}
+function showDailyPrompt(){const k=kid();if(!k.starter||k.draws[realToday()])return;modalBox(`<div class="gacha-panel" style="margin-top:8px"><span class="gacha-badge">今日のログインボーナス</span><h2>おかえり！</h2><div class="gacha-chest">🎁</div><p>きょうも冒険に来てくれてありがとう！<br>無料のガチャを1回ひけるよ。</p><button class="primary wide" data-act="draw-gacha">✨ 今日のガチャをひく！</button><button style="margin-top:9px" class="mini-btn wide" data-act="close">あとでひく</button></div>`)}
+function showGachaReveal(entry,phase){const k=kid(),spin=phase==='spin',item=entry.item&&catalog[entry.item];modal=`<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true"><div class="gacha-panel"><span class="gacha-badge">${spin?'おたからが出てくるよ！':'アイテム GET！'}</span><h2>${spin?'どんなアイテムかな…？':'ガチャの結果！'}</h2><div class="${spin?'gacha-spin':'gacha-prize'}">${spin?'🎁':item?item.icon:'✨'}</div><p>${spin?'キラキラが集まっているよ…':item?`${esc(item.name)} を手に入れた！`:'すべて集めたね！おへやに輝く星が増えたよ。'}</p>${spin?'<p class="gacha-countdown">✦ ✦ ✦</p>':`<button class="primary wide" data-act="gacha-go" data-id="${item?.type==='room'?'room':'pet'}">${item?.type==='room'?'おへやに飾ってみる！':'なかまに着せてみる！'}</button><button class="mini-btn wide" style="margin-top:10px" data-act="gacha-finish">あとで見る</button>`}</div></div></div>`;render();if(!spin)sparkleBurst()}
+function drawGacha(){const k=kid(),day=realToday();if(k.draws[day]){state.tab='gacha';save();close();toast('今日のガチャはもう引いたよ！');return}
+ const available=Object.keys(catalog).filter(id=>!items(k).has(id));
+ const item=available.length?available[Math.floor(Math.random()*available.length)]:null;
+ const entry={item,day,at:new Date().toISOString()};k.draws[day]=entry;if(!item)k.stardust=(k.stardust||0)+1;save();
+ playSound('evo');showGachaReveal(entry,'spin');if(gachaTimer)clearTimeout(gachaTimer);
+ gachaTimer=setTimeout(()=>{gachaTimer=null;playSound('reveal');showGachaReveal(entry,'reveal')},2100)
+}
+function switchPet(id){const k=kid();if(!species[id])return;k.activeCompanion=id;if(!k.starter)k.starter=id;save();state.tab='pet';close();sparkleBurst();toast(`${companionName(k)} を育てることにした！`)}
+function openRoster(){state.tab='roster';save();close();window.scrollTo(0,0)}
+function footer(){return `<nav class="bottom" aria-label="メインメニュー">${[['map','🗺️','ぼうけん'],['pet','🐾','なかま'],['room','🏠','おへや'],['history','📔','がんばり'],['gacha','🎁','ガチャ'],['settings','⚙️','おうち']].map(([id,icon,txt])=>`<button class="nav ${state.tab===id||state.tab==='roster'&&id==='pet'?'active':''}" data-act="tab" data-id="${id}"><span class="ico">${icon}</span>${txt}${id==='gacha'&&!kid().draws[realToday()]?'<span style="font-size:9px;color:#b84939">●</span>':''}</button>`).join('')}</nav>`}
+function render(){let view=state.tab==='map'?renderMap():state.tab==='pet'?renderCompanion():state.tab==='roster'?renderRoster():state.tab==='room'?renderRoom():state.tab==='history'?renderHistory():state.tab==='gacha'?renderGacha():renderSettings();$.innerHTML=top()+`<section class="body">${view}</section>`+footer()+(modal||'')}
+function modalBox(content){modal=`<div class="modal-bg" data-act="close-bg"><div class="modal" role="dialog" aria-modal="true"><button class="close" aria-label="閉じる" data-act="close">×</button>${content}</div></div>`;render()}
+function close(){if(evoTimer){clearTimeout(evoTimer);evoTimer=null}if(gachaTimer){clearTimeout(gachaTimer);gachaTimer=null}currentEvo=null;modal=null;render()}
+function toast(msg){const old=document.querySelector('.notice');if(old)old.remove();const el=document.createElement('div');el.className='notice';el.textContent=msg;document.body.appendChild(el);clearTimeout(noticeTimeout);noticeTimeout=setTimeout(()=>el.remove(),2500)}
+
+function showStarter(required=true){
+ const k=kid();
+ const cards=Object.entries(species).map(([id,sp])=>`<button class="starter-card" data-act="pick-starter" data-id="${id}" aria-label="${sp.name}を選ぶ">${mascot(0,{},null,{starter:id})}<b>${sp.name}</b><small>${sp.title}</small><span class="starter-star">この子にする！</span></button>`).join('');
+ modal=`<div class="modal-bg"><div class="modal starter-modal" role="dialog" aria-modal="true" aria-label="最初の相棒を選ぼう">${required?'':`<button class="close" data-act="close" aria-label="閉じる">×</button>`}<div class="starter-screen"><h2 class="modal-heading">✨ はじめての なかまを えらぼう！</h2><p class="starter-intro">いっしょに冒険する相棒はだれにする？<br>好きな子をタップしてね。</p><div class="starter-grid">${cards}</div><p class="starter-description">どの子も、最初の2クエストで初めて進化するよ。<br>進化するとすがたが大きく変わる！</p></div></div></div>`;
+ render();
+}
+function revealStarter(id){if(!species[id])return;const k=kid();if(!k.starter)k.starter=id;k.activeCompanion=id;if(!k.petNames)k.petNames={};save();close();sparkleBurst();toast(`🌟 ${companionName(k)}が なかまになった！`);if(!k.draws[realToday()])setTimeout(showDailyPrompt,350)}
+function playSound(kind='clear'){
+ if(!state.soundOn)return;
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+   audioCtx=audioCtx||new Audio();if(audioCtx.state==='suspended')audioCtx.resume();
+   const now=audioCtx.currentTime;
+   const notes=kind==='evo'?[392,440,523,659,784]:kind==='reveal'?[392,523,659,784,1046]:[523,659,784];
+   notes.forEach((freq,i)=>{const o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=now+(kind==='evo'?.33:.1)*i;
+     o.type=kind==='evo'?'sine':'triangle';o.frequency.setValueAtTime(freq,t);
+     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.1,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+.18);
+     o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+.19)});
+ }catch(e){} }
+function showQuest(id){const k=kid(),q=k.quests.find(x=>x.id===id);if(!q)return;let done=completed(k,id);modalBox(`<h2 class="modal-heading">⚔️ ${esc(q.name)}</h2><div class="modal-art">${esc(q.icon)}</div><p class="text-sm" style="text-align:center">${esc(q.desc)}</p><div class="reward"><span>⭐ +${q.xp} XP</span></div><button class="${done?'danger':'primary'} wide" data-act="finish-quest" data-id="${esc(id)}">${done?'↩ クリアを取り消す':'✨ クエスト クリア！'}</button>`)}
+function showBonus(id){const k=kid(),q=bonusList.find(x=>x.id===id);if(!q)return;const taken=bonusDone(k,id);modalBox(`<h2 class="modal-heading">🎁 ボーナスミッション</h2><div class="modal-art">${esc(q.icon)}</div><h3 style="text-align:center;font-size:16px">${esc(q.name)}</h3><p class="text-sm" style="text-align:center">${esc(q.desc)}</p><div class="reward"><span>⭐ +${q.xp} XP</span><span>${catalog[q.item].icon} ${catalog[q.item].name}</span></div>${taken?'<div class="callout">このミッションのお宝はゲット済み！</div>':`<button class="primary wide" data-act="finish-bonus" data-id="${id}">🎁 ミッション クリア！</button>`}`)}
+function sparkleBurst(){
+  const d=document.createElement('div');d.className='fx-burst';d.setAttribute('aria-hidden','true');
+  for(let i=0;i<16;i++){const angle=2*Math.PI*i/16,r=70+(i%4)*33,star=document.createElement('span');star.textContent=i%3===0?'✦':i%3===1?'✧':'★';star.style.setProperty('--dx',Math.round(Math.cos(angle)*r)+'px');star.style.setProperty('--dy',Math.round(Math.sin(angle)*r)+'px');star.style.color=i%2?'#ffe4a3':'#ffffff';d.appendChild(star)}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),1000)
+}
+function evolutionScreen(previous,next,phase='ready'){
+ const k=kid(),sp=speciesOf(k),title=esc(companionName(k));
+ currentEvo={previous,next,profile:k.id};
+ const oldArt=mascot(previous,gear(k)),newArt=mascot(next,gear(k));
+ const loading=phase==='charge',revealed=phase==='reveal';
+ let content=`<div class="celebrate"><h2 class="evo-title">${revealed?'✨ しんか せいこう！':'✦ しんかの きざし…！'}</h2><div class="evo-suspense ${loading?'summoning':revealed?'revealed':''}"><div class="sparkle-cloud"></div>${revealed?newArt:loading?newArt:oldArt}<h3>${revealed?`${title}が しんかした！`:loading?'光があつまっている…':`${title}の ようすが…？`}</h3><p>${revealed?'新しいすがたを みてみよう！':loading?'どんな すがたに なるんだろう？':'なにかが はじまりそう！'}</p></div>${revealed?`<p class="evo-result">${esc(labelForStage(previous))} → ${esc(labelForStage(next))}</p><button class="primary wide" data-act="close">✨ ぼうけんをつづける！</button>`:loading?`<p class="evo-result">✦ ✦ ✦ しんか中 ✦ ✦ ✦</p>`:`<button class="primary wide" data-act="start-evolution">✨ タップして しんかさせる！</button><p class="starter-description">${state.soundOn?'🔊 音と光の演出があります':'🔇 音はオフになっています'}</p>`}</div>`;
+ modal=`<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true">${content}</div></div>`;
+ render();if(revealed)sparkleBurst();
+}
+function startEvolution(){
+ if(!currentEvo)return;
+ const {previous,next,profile}=currentEvo;
+ playSound('evo');evolutionScreen(previous,next,'charge');
+ const currentKid=profile;
+ if(evoTimer)clearTimeout(evoTimer);
+ evoTimer=setTimeout(()=>{if(!currentEvo||currentEvo.profile!==currentKid)return;playSound('reveal');evolutionScreen(previous,next,'reveal');},2800);
+}
+
+function celebration(title,subtitle,art){modalBox(`<div class="celebrate"><div class="big">${art}</div><h2>${title}</h2><p class="text-sm">${subtitle}</p>${title.includes('進化')?`<div class="overlay-pet">${mascot(evolved(kid()),kid().equipped)}</div>`:''}<button class="primary wide" data-act="close">ぼうけんをつづける</button></div>`)}
+function editQuest(id){const k=kid(),q=id?k.quests.find(x=>x.id===id):null;modalBox(`<h2 class="modal-heading">${q?'クエストをへんしゅう':'クエストをつくる'}</h2><form id="quest-form" data-id="${q?esc(q.id):''}"><label class="field" style="margin-bottom:11px">クエストの名前<input name="name" required maxlength="28" value="${q?esc(q.name):''}" placeholder="例：明日のじゅんび"></label><div class="formrow"><label class="field">アイコン<select name="icon">${['📖','✏️','🔢','🎒','🥢','🪥','🛁','🧹','💧','🌱','🎹','👕','🥤','🏃'].map(v=>`<option ${q&&q.icon===v?'selected':''}>${v}</option>`).join('')}</select></label><label class="field">XP<select name="xp">${[5,10,15,20].map(v=>`<option value="${v}" ${(q?q.xp===v:v===10)?'selected':''}>${v} XP</option>`).join('')}</select></label></div><label class="field" style="margin-bottom:12px">説明（任意）<input name="desc" maxlength="70" value="${q?esc(q.desc):''}" placeholder="クエストの説明"></label><button class="primary wide" type="submit">${q?'変更を保存する':'クエストをつくる'}</button>${q?`<button class="danger wide" style="margin-top:10px" type="button" data-act="delete-quest" data-id="${esc(q.id)}">このクエストを削除</button>`:''}</form>`)}
+function renameModal(type){
+ const k=kid(),isPet=type==='pet',label=isPet?'なかまの名前':'子どもの表示名';
+ const value=isPet?companionName(k):k.name;
+ modalBox(`<h2 class="modal-heading">✏️ ${label}を変える</h2><p class="text-sm" style="text-align:center">好きな名前をつけて、もっと自分だけの冒険にしよう！</p><form id="rename-form" data-type="${type}" data-kid="${esc(k.id)}"><label class="field" style="margin:18px 0">${label}<input name="name" value="${esc(value)}" required maxlength="12" autocomplete="off" aria-label="${label}"></label><button class="primary wide" type="submit">この名前にする</button></form>`);
+}
+function profileModal(){modalBox(`<h2 class="modal-heading">🧒 だれの冒険にする？</h2><div class="quest-list">${state.kids.map(k=>`<button class="quest-line" data-act="switch-kid" data-id="${k.id}"><span class="left"><span>🌱</span>${esc(k.name)}</span><span class="pill">Lv.${level(k)}</span></button>`).join('')}</div>`)}
+function finishQuest(id){const k=kid(),q=k.quests.find(q=>q.id===id);if(!q)return;const oldstage=evolved(k),oldlv=level(k);if(completed(k,id)){const i=k.logs.findIndex(x=>x.kind==='normal'&&x.day===today()&&x.id===id);if(i>=0)k.logs.splice(i,1);save();close();toast('クリアを取り消しました');return}
+k.logs.push({id:q.id,title:q.name,kind:'normal',day:today(),xp:q.xp,species:activeId(k)});save();playSound('clear');close();if(evolved(k)>oldstage)evolutionScreen(oldstage,evolved(k));else if(level(k)>oldlv){sparkleBurst();celebration(`レベルアップ！ Lv.${level(k)}`,'すごい！ 次の冒険も楽しみだね。','⭐')}else if(normalLog(k).length===k.quests.length){sparkleBurst();celebration('きょうの冒険 コンプリート！','ぜんぶのクエストをクリア！','🏆')}else {sparkleBurst();toast(`✨ クエストクリア！ +${q.xp} XP`)}}
+function finishBonus(id){const k=kid(),q=bonusList.find(x=>x.id===id);if(!q||bonusDone(k,id))return;k.logs.push({id:q.id,title:q.name,kind:'bonus',day:today(),xp:q.xp,item:q.item,species:activeId(k)});save();close();sparkleBurst();celebration('🎁 おたからゲット！',`${catalog[q.item].name} を手に入れた！ +${q.xp} XP`,catalog[q.item].icon)}
+function act(action,id){const k=kid();switch(action){
+case 'tab':state.tab=id;save();close();window.scrollTo(0,0);break;
+case 'quest':showQuest(id);break;case 'bonus':showBonus(id);break;
+case 'finish-quest':finishQuest(id);break;case 'finish-bonus':finishBonus(id);break;
+case 'close':close();break;case 'choose-profile':profileModal();break;
+case 'pick-starter':revealStarter(id);break;
+case 'change-starter':case 'open-roster':openRoster();break;
+case 'activate-pet':switchPet(id);break;
+case 'rename-pet':renameModal('pet');break;case 'rename-child':renameModal('child');break;
+case 'start-evolution':startEvolution();break;
+case 'toggle-sound':state.soundOn=!state.soundOn;save();render();break;
+case 'switch-kid':state.selected=id;save();close();window.scrollTo(0,0);if(!kid().starter)showStarter(true);else if(!kid().draws[realToday()])showDailyPrompt();break;
+case 'new-quest':editQuest();break;case 'edit-quest':editQuest(id);break;
+case 'delete-quest':{if(!confirm('このクエストを削除しますか？'))return;k.quests=k.quests.filter(q=>q.id!==id);save();close();toast('クエストを削除しました');break}
+case 'equip':{if(!items(k).has(id))break;const eq=gear(k),t=catalog[id].type;eq[t]=eq[t]===id?null:id;save();render();break}
+case 'place':{if(!items(k).has(id))break;k.placed=k.placed.includes(id)?k.placed.filter(v=>v!==id):[...k.placed,id];save();render();break}
+case 'draw-gacha':drawGacha();break;
+case 'gacha-finish':state.tab='gacha';save();close();break;
+case 'gacha-go':state.tab=(id==='room'?'room':'pet');save();close();window.scrollTo(0,0);break;
+case 'complete-day':celebration('今日の冒険コンプリート！','きょうもよくがんばったね！','🏰');break;
+case 'next-day':state.dayOffset++;save();render();window.scrollTo(0,0);toast('次の日の冒険がはじまった！（ガチャは実際の日付で1日1回）');break;
+case 'reset':{if(!confirm('体験データをすべて消して最初から始めますか？'))break;state={kids:[newKid('ひまり','kid1'),newKid('あおい','kid2')],selected:'kid1',dayOffset:0,tab:'map',soundOn:true};save();modal=null;render();showStarter(true);toast('最初からスタート！');break}
+case 'test-notice':toast(`🔔 ${companionName(k)}「クエストをチェックしよう！」`);break;
+case 'save-notif':{k.notif.time=document.getElementById('after-time').value;k.notif.sleep=document.getElementById('sleep-time').value;k.notif.minutes=+document.getElementById('minutes').value;save();toast('通知の設定案を保存しました');break}
+case 'export-save':{
+const blob=new Blob([JSON.stringify({format:'ouchiQuestBackup',version:6,savedAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'});
+const a=document.createElement('a');const url=URL.createObjectURL(blob);a.href=url;a.download='ouchiquest-backup-'+realToday()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('バックアップを保存しました');break}
+case 'import-save':{const file=document.getElementById('restore-file');if(file)file.click();break}
+}}
+$.addEventListener('click',ev=>{const btn=ev.target.closest('[data-act]');if(!btn)return;if(btn.dataset.act==='close-bg'&&ev.target!==btn)return;if(btn.dataset.act==='close-bg'){close();return}act(btn.dataset.act,btn.dataset.id)});
+$.addEventListener('submit',ev=>{if(ev.target.id==='rename-form'){
+  ev.preventDefault();const form=ev.target,owner=state.kids.find(p=>p.id===form.dataset.kid);
+  if(!owner)return;
+  const name=String(new FormData(form).get('name')||'').trim();if(!name)return;
+  if(form.dataset.type==='pet'){owner.petNames=owner.petNames||{};owner.petNames[activeId(owner)]=name.slice(0,12)}else owner.name=name.slice(0,12);
+  save();close();toast('名前を変更しました！');return;
+}if(ev.target.id==='add-kid'){ev.preventDefault();const f=new FormData(ev.target);const name=String(f.get('name')).trim();if(!name)return;const id='kid'+Date.now();state.kids.push(newKid(name,id));state.selected=id;save();render();showStarter(true);toast(name+'の冒険をつくりました');return}if(ev.target.id==='quest-form'){ev.preventDefault();const form=ev.target,k=kid(),f=new FormData(form),id=form.dataset.id;const data={id:id||'q'+Date.now(),name:String(f.get('name')).trim(),icon:String(f.get('icon')),xp:+f.get('xp'),desc:String(f.get('desc')).trim()||'クエストにチャレンジしよう！'};if(!data.name)return;const n=k.quests.findIndex(v=>v.id===id);if(n>=0)k.quests[n]=data;else k.quests.push(data);save();close();toast('クエストを保存しました')}});
+$.addEventListener('change',async ev=>{
+ if(ev.target.id!=='restore-file')return;
+ const file=ev.target.files&&ev.target.files[0];if(!file)return;
+ try{const result=JSON.parse(await file.text());const incoming=result.format==='ouchiQuestBackup'?result.data:result;
+ if(!incoming||!Array.isArray(incoming.kids)||incoming.kids.length===0||incoming.kids.length>20)throw new Error('形式が違います');
+ if(!confirm('いまの記録を、このバックアップの内容に置き換えますか？\n戻せないため、先に書き出して保存しておくことをおすすめします。'))return;
+ state=incoming;state.kids.forEach(migrateProfile);state.selected=state.kids.some(k=>k.id===state.selected)?state.selected:state.kids[0].id;
+ state.tab='history';save();close();toast('記録を復元しました！');
+ }catch(e){toast('読み込めませんでした。おうちクエストのバックアップを選んでください。')}
+});
+render();
+if(!kid().starter)showStarter(true);else if(!kid().draws[realToday()])showDailyPrompt();
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body></html>
